@@ -27,6 +27,7 @@ class GoogleOAuthServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->publishConfig();
+        $this->publishMigrations();
         $this->registerRoutes();
     }
 
@@ -59,6 +60,16 @@ class GoogleOAuthServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/../config/google-oauth.php' => config_path('google-oauth.php'),
         ], 'google-oauth-config');
+    }
+
+    /**
+     * Publish migrations.
+     */
+    protected function publishMigrations(): void
+    {
+        $this->publishesMigrations([
+            __DIR__.'/../database/migrations' => database_path('migrations'),
+        ], 'google-oauth-migrations');
     }
 
     /**
