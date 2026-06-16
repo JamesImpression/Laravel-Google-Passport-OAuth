@@ -53,12 +53,54 @@ return [
         : null,
 
     /*
+     |--------------------------------------------------------------------------
+     | Passport Token Expiry
+     |--------------------------------------------------------------------------
+     |
+     | Lifetime of issued Passport tokens in seconds.
+     |
+     */
+    'token_expires_in' => env('GOOGLE_OAUTH_TOKEN_EXPIRES_IN', 31536000), // 1 year
+
+    /*
     |--------------------------------------------------------------------------
-    | Passport Token Expiry
+    | MCP OAuth 2.1 Registry Configuration
     |--------------------------------------------------------------------------
     |
-    | Lifetime of issued Passport tokens in seconds.
+    | Configuration for OAuth 2.1 MCP HTTP registry integration.
+    | Allows organizations to register OAuth metadata for Alexis discovery.
     |
     */
-    'token_expires_in' => env('GOOGLE_OAUTH_TOKEN_EXPIRES_IN', 31536000), // 1 year
+    'mcp_registry' => [
+        /*
+        |----------------------------------------------------------------------
+        | Parent App Guard
+        |----------------------------------------------------------------------
+        |
+        | The authentication guard to check for parent application session.
+        | When Google token is not provided, this guard is used for fallback auth.
+        |
+        */
+        'parent_app_guard' => env('MCP_OAUTH_PARENT_GUARD', 'web'),
+
+        /*
+        |----------------------------------------------------------------------
+        | Discovery Endpoint
+        |----------------------------------------------------------------------
+        |
+        | The URL where MCP clients can discover registered OAuth metadata.
+        |
+        */
+        'discovery_endpoint' => env('MCP_OAUTH_DISCOVERY_ENDPOINT', '/oauth/mcp/discovery'),
+
+        /*
+        |----------------------------------------------------------------------
+        | Issuer URL
+        |----------------------------------------------------------------------
+        |
+        | The base URL identifying this OAuth 2.1 provider.
+        |
+        */
+        'issuer_url' => env('MCP_OAUTH_ISSUER_URL'),
+    ],
 ];
