@@ -2,9 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use Impression\GooglePassportOAuth\Http\Controllers\GoogleTokenController;
-use Impression\GooglePassportOAuth\Http\Controllers\MCPTokenController;
 use Impression\GooglePassportOAuth\Http\Controllers\MCPConfirmController;
 use Impression\GooglePassportOAuth\Http\Controllers\MCPConnectionController;
+use Impression\GooglePassportOAuth\Http\Controllers\MCPTokenController;
 use Impression\GooglePassportOAuth\Http\Middleware\EnsureOAuthAuthenticated;
 
 /*
@@ -35,4 +35,3 @@ Route::middleware(['throttle:60,1', EnsureOAuthAuthenticated::class])->group(fun
     Route::post('/oauth/mcp/connections', [MCPConnectionController::class, 'store'])
         ->name('mcp.connections.store');
 });
-

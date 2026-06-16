@@ -21,7 +21,7 @@ return [
     | The User model class to query for existing users by email.
     |
     */
-    'user_model' => env('GOOGLE_OAUTH_USER_MODEL', App\Models\User::class),
+    'user_model' => env('GOOGLE_OAUTH_USER_MODEL', \App\Models\User::class),
 
     /*
     |--------------------------------------------------------------------------

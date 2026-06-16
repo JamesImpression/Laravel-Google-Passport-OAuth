@@ -3,7 +3,6 @@
 namespace Impression\GooglePassportOAuth\Http\Middleware;
 
 use Closure;
-use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Http\Request;
 use Impression\GooglePassportOAuth\Services\GoogleTokenValidator;
 use Symfony\Component\HttpFoundation\Response;

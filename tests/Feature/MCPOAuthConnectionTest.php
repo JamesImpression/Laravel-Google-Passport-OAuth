@@ -3,7 +3,6 @@
 namespace Impression\GooglePassportOAuth\Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Impression\GooglePassportOAuth\Database\Factories\MCPOAuthConnectionFactory;
 use Impression\GooglePassportOAuth\Models\MCPOAuthConnection;
 use Impression\GooglePassportOAuth\Tests\TestCase;
 
@@ -103,6 +102,7 @@ class MCPOAuthConnectionTest extends TestCase
      */
     public function test_protected_resource_metadata_json_storage()
     {
+        $user = $this->userFactory()->create();
         $metadata = [
             'scopes' => ['openid', 'profile'],
             'endpoints' => [
@@ -111,10 +111,12 @@ class MCPOAuthConnectionTest extends TestCase
         ];
 
         $connection = MCPOAuthConnection::factory()->create([
+            'user_id' => $user->id,
             'protected_resource_metadata' => $metadata,
         ]);
 
-        $this->assertEquals($metadata, $connection->protected_resource_metadata->all());
+        $this->assertEquals($metadata['scopes'], $connection->protected_resource_metadata['scopes']);
+        $this->assertEquals($metadata['endpoints'], $connection->protected_resource_metadata['endpoints']);
     }
 
     /**
@@ -122,10 +124,12 @@ class MCPOAuthConnectionTest extends TestCase
      */
     public function test_oauth_client_secret_encryption()
     {
+        $user = $this->userFactory()->create();
         $secret = 'super-secret-password';
         $encrypted = encrypt($secret);
 
         $connection = MCPOAuthConnection::factory()->create([
+            'user_id' => $user->id,
             'oauth_client_secret' => $encrypted,
         ]);
 
@@ -133,4 +137,3 @@ class MCPOAuthConnectionTest extends TestCase
         $this->assertEquals($secret, decrypt($connection->oauth_client_secret));
     }
 }
-

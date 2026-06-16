@@ -23,7 +23,8 @@
     },
     "autoload": {
         "psr-4": {
-            "Impression\\GooglePassportOAuth\\": "src/"
+            "Impression\\GooglePassportOAuth\\": "src/",
+            "Impression\\GooglePassportOAuth\\Database\\Factories\\": "database/factories/"
         }
     },
     "autoload-dev": {

@@ -5,13 +5,11 @@ namespace Impression\GooglePassportOAuth\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Impression\GooglePassportOAuth\Services\GoogleTokenValidator;
 use Impression\GooglePassportOAuth\Services\UserSyncResolver;
 
 class MCPTokenController extends Controller
 {
     public function __construct(
-        private GoogleTokenValidator $tokenValidator,
         private UserSyncResolver $userResolver,
     ) {}
 
@@ -40,7 +38,6 @@ class MCPTokenController extends Controller
             }
 
             // Issue Passport personal access token
-            /** @phpstan-ignore-next-line */
             $passportToken = $user->createToken('MCP OAuth Token')->accessToken;
 
             return response()->json([
