@@ -26,6 +26,7 @@ class GoogleOAuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->publishConfig();
         $this->publishMigrations();
         $this->registerRoutes();
