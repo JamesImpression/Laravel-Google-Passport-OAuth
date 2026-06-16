@@ -3,11 +3,14 @@
 namespace Impression\GooglePassportOAuth\Models;
 
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MCPOAuthConnection extends Model
 {
+    use HasFactory;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -57,5 +60,13 @@ class MCPOAuthConnection extends Model
     public function scopeInactive($query)
     {
         return $query->where('status', 'inactive');
+    }
+
+    /**
+     * Create a new factory instance for the model.
+     */
+    protected static function newFactory()
+    {
+        return \Impression\GooglePassportOAuth\Database\Factories\MCPOAuthConnectionFactory::new();
     }
 }
