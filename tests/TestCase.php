@@ -84,14 +84,7 @@ class User extends AuthUser
 
     protected static function newFactory()
     {
-        return \Illuminate\Database\Eloquent\Factories\Factory::guessFactoryClasses($class = static::class)
-            ->define(function () {
-                return [
-                    'name' => 'Test User',
-                    'email' => 'test@example.com',
-                    'password' => bcrypt('password'),
-                ];
-            });
+        return \Impression\GooglePassportOAuth\Tests\Database\Factories\UserFactory::new();
     }
 }
 
