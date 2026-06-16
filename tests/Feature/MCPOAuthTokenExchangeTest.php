@@ -98,6 +98,7 @@ class MCPOAuthTokenExchangeTest extends TestCase
             'Authorization' => 'Bearer ya29.test-token',
         ]);
 
+        // UserSyncResolver throws exception, caught by controller and returns 500
         $response->assertStatus(500);
     }
 }

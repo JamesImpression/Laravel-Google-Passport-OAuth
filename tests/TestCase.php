@@ -2,8 +2,8 @@
 
 namespace Impression\GooglePassportOAuth\Tests;
 
-use App\Models\User;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Foundation\Auth\User as AuthUser;
 use Impression\GooglePassportOAuth\GoogleOAuthServiceProvider;
 use Laravel\Passport\PassportServiceProvider;
 use Orchestra\Testbench\TestCase as BaseTestCase;
@@ -31,6 +31,7 @@ class TestCase extends BaseTestCase
             'database' => ':memory:',
         ]);
         $app['config']->set('app.key', 'base64:'.base64_encode('testkey1234567890123456'));
+        $app['config']->set('auth.providers.users.model', User::class);
     }
 
     protected function setUp(): void
@@ -49,6 +50,16 @@ class TestCase extends BaseTestCase
         $this->artisan('migrate', [
             '--database' => 'testing',
         ]);
+
+        // Create users table
+        $this->app['db']->connection('testing')->getSchemaBuilder()->create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password')->nullable();
+            $table->rememberToken();
+            $table->timestamps();
+        });
     }
 
     /**
@@ -59,4 +70,29 @@ class TestCase extends BaseTestCase
         return User::factory();
     }
 }
+
+/**
+ * Test User model.
+ */
+class User extends AuthUser
+{
+    use \Illuminate\Database\Eloquent\Factories\HasFactory;
+
+    protected $table = 'users';
+
+    protected $fillable = ['name', 'email', 'password'];
+
+    protected static function newFactory()
+    {
+        return \Illuminate\Database\Eloquent\Factories\Factory::guessFactoryClasses($class = static::class)
+            ->define(function () {
+                return [
+                    'name' => 'Test User',
+                    'email' => 'test@example.com',
+                    'password' => bcrypt('password'),
+                ];
+            });
+    }
+}
+
 
