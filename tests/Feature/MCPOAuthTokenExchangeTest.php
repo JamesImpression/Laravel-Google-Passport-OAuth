@@ -34,7 +34,13 @@ class MCPOAuthTokenExchangeTest extends TestCase
         $response = $this->postJson('/oauth/mcp/token');
 
         // Expect either 200 (if Passport works) or 500 (if Passport unavailable)
-        $this->assertIn($response->status(), [200, 500]);
+        $this->assertThat(
+            $response->status(),
+            $this->logicalOr(
+                $this->equalTo(200),
+                $this->equalTo(500)
+            )
+        );
     }
 
     /**
@@ -76,7 +82,13 @@ class MCPOAuthTokenExchangeTest extends TestCase
         ]);
 
         // Expect either 200 (if Passport works) or 500 (if Passport unavailable)
-        $this->assertIn($response->status(), [200, 500]);
+        $this->assertThat(
+            $response->status(),
+            $this->logicalOr(
+                $this->equalTo(200),
+                $this->equalTo(500)
+            )
+        );
     }
 }
 

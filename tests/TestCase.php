@@ -30,7 +30,9 @@ class TestCase extends BaseTestCase
             'driver' => 'sqlite',
             'database' => ':memory:',
         ]);
-        $app['config']->set('app.key', 'base64:'.base64_encode('testkey1234567890123456'));
+        $app['config']->set('app.cipher', 'AES-256-CBC');
+        $app['config']->set('app.key', 'base64:'.base64_encode('testkey1234567890123456789012345678901234567890'));
+        $app['config']->set('app.key_length', 32);
         $app['config']->set('auth.providers.users.model', User::class);
     }
 
